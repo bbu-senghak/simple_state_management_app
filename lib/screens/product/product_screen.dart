@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:simple_state_management_app/models/product.dart';
+import 'package:simple_state_management_app/screens/post/post_screen.dart';
 import 'package:simple_state_management_app/screens/product/product_form_screen.dart';
 import 'package:simple_state_management_app/services/product_service.dart';
 
@@ -38,6 +39,14 @@ class _ProductScreenState extends State<ProductScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => PostScreen()),
+          );
+        },
+      ),
       appBar: AppBar(
         backgroundColor: Colors.cyan,
         title: Text("List Product", style: TextStyle(color: Colors.white)),
@@ -60,7 +69,7 @@ class _ProductScreenState extends State<ProductScreen> {
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 16),
         child: RefreshIndicator(
-          onRefresh: () async{
+          onRefresh: () async {
             _getAllProducts();
           },
           child: ListView.builder(
@@ -73,16 +82,16 @@ class _ProductScreenState extends State<ProductScreen> {
                 onClickCard: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ProductFormScreen(
-                      product: product,
-                    )),
-                  ).then((onValue){
-                    if(onValue==true){
+                    MaterialPageRoute(
+                      builder: (context) => ProductFormScreen(product: product),
+                    ),
+                  ).then((onValue) {
+                    if (onValue == true) {
                       _getAllProducts();
                     }
                   });
                 },
-                onClickDelete: (){
+                onClickDelete: () {
                   productService.deleteProduct(product.id!);
                   _getAllProducts();
                 },
