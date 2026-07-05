@@ -1,22 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:simple_state_management_app/modules/auth/login_view.dart';
+import 'package:simple_state_management_app/modules/startup/splash_view.dart';
 import 'package:simple_state_management_app/screens/product/product_screen.dart';
 
-void main() {
+Future<void> main() async {
+  await GetStorage.init();
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: ProductScreen(),
+      // getPages: [
+      //   GetPage(name: "/splash", page: ()=> SplashView()),
+      //   GetPage(name: "/products", page: ()=> ProductScreen()),
+      //   GetPage(name: "/login", page: ()=> LoginView()),
+      // ],
+      // initialRoute: "/splash",
+      home: SplashView(),
     );
   }
 }

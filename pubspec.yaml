@@ -8,9 +8,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  get: ^4.7.3
   cupertino_icons: ^1.0.8
   http: ^1.6.0
-  get: ^4.7.3
+  get_storage: ^2.1.1
 
 dev_dependencies:
   flutter_test:
