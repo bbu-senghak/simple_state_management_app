@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
-import 'package:simple_state_management_app/models/post/Posts.dart';
+import 'package:simple_state_management_app/models/post/posts.dart';
 import 'package:simple_state_management_app/services/post_service.dart';
 
 class PostScreen extends StatefulWidget {
@@ -27,9 +26,14 @@ class _PostScreenState extends State<PostScreen> {
       postList = [];
     });
     var response = await postService.getAllPosts();
-    if (response.posts!.isNotEmpty) {
+    var posts = response.posts ?? [];
+    if (posts.isNotEmpty) {
       setState(() {
-        postList.addAll(response.posts!);
+        postList.addAll(posts);
+        isLoading = false;
+      });
+    } else {
+      setState(() {
         isLoading = false;
       });
     }
@@ -57,12 +61,10 @@ class _PostScreenState extends State<PostScreen> {
                     var post = postList[index];
                     return Container(
                       margin: EdgeInsets.only(top: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.black12
-                      ),
+                      decoration: BoxDecoration(color: Colors.black12),
                       child: ListTile(
-                        title: Text("${post.title}", ),
-                      subtitle: Text("${post.body}"),
+                        title: Text("${post.title}"),
+                        subtitle: Text("${post.body}"),
                       ),
                     );
                   },

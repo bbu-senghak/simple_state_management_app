@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:simple_state_management_app/models/product.dart';
 
 class ProductCard extends StatelessWidget {
-  Product product;
-  int index;
-  VoidCallback? onClickCard, onClickDelete;
-  ProductCard({super.key, required this.product, required this.index, this.onClickCard, this.onClickDelete});
+  final Product product;
+  final int index;
+  final VoidCallback? onClickCard;
+  final VoidCallback? onClickDelete;
+
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.index,
+    this.onClickCard,
+    this.onClickDelete,
+  });
 
   @override
   Widget build(BuildContext context) {

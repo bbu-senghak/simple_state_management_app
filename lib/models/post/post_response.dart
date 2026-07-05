@@ -1,4 +1,4 @@
-import 'Posts.dart';
+import 'posts.dart';
 
 class PostResponse {
   PostResponse({

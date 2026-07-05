@@ -15,7 +15,7 @@ class ProductService {
   void updateProduct(Product req) {
     var index = productList.indexWhere((data) => data.id == req.id);
     if (index != -1) {
-      productList.insert(index, req);
+      productList[index] = req;
     }
   }
 

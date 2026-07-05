@@ -1,19 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:simple_state_management_app/app/models/login/LoginRequest.dart';
-import 'package:simple_state_management_app/app/network/api_client_impl.dart';
-import 'package:simple_state_management_app/data/local/user_data_local.dart';
-import 'package:simple_state_management_app/modules/startup/splash_view.dart';
-import 'package:simple_state_management_app/screens/product/product_screen.dart';
+import '../../app/models/login/login_request.dart';
+import '../../app/models/login/login_response.dart';
+import '../../app/network/auth_service_impl.dart';
+import '../../data/local/user_data_local.dart';
+import '../startup/splash_view.dart';
 
 class LoginController extends GetxController {
   var usernameController = TextEditingController().obs;
   var passwordController = TextEditingController().obs;
   var isLoading = false.obs;
-  var apiClient = ApiClientImpl();
+  var authService = AuthServiceImpl();
 
   onLogin() async {
-    var username = usernameController.value.text;
+    var username = usernameController.value.text.trim();
     var password = passwordController.value.text;
 
     if (username.isEmpty) {
@@ -25,19 +25,27 @@ class LoginController extends GetxController {
       Get.snackbar("Error", "Password is required");
       return;
     }
-    //
-    LoginRequest loginRequest = LoginRequest(
-      password: password,
-      phoneNumber: username,
-    );
-    var response = await apiClient.login(loginRequest);
-    if (response.user != null) {
-      Get.snackbar("Success", "Login success");
-      UserDataLocal.saveAccessToken(response.accessToken!);
-      UserDataLocal.saveRefreshAccess(response.refreshToken!);
-      Get.offAll(SplashView());
-    } else {
-      Get.snackbar("Success", "Login fail");
+
+    isLoading.value = true;
+    try {
+      LoginRequest loginRequest = LoginRequest(
+        password: password,
+        phoneNumber: username,
+      );
+      LoginResponse response = await authService.login(loginRequest);
+
+      if (response.user != null) {
+        Get.snackbar("Success", "Login success");
+        UserDataLocal.saveAccessToken(response.accessToken ?? "");
+        UserDataLocal.saveRefreshAccess(response.refreshToken ?? "");
+        Get.offAll(SplashView());
+      } else {
+        Get.snackbar("Error", "Login fail: Invalid credentials or server error");
+      }
+    } catch (e) {
+      Get.snackbar("Error", "An error occurred: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
 }

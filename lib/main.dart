@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:simple_state_management_app/modules/auth/login_view.dart';
 import 'package:simple_state_management_app/modules/startup/splash_view.dart';
-import 'package:simple_state_management_app/screens/product/product_screen.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   runApp(const MyApp());
 }

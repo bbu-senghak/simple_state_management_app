@@ -1,7 +1,5 @@
 class Reactions {
-  Reactions({
-      this.likes, 
-      this.dislikes,});
+  Reactions({this.likes, this.dislikes});
 
   Reactions.fromJson(dynamic json) {
     likes = json['likes'];
@@ -16,5 +14,4 @@ class Reactions {
     map['dislikes'] = dislikes;
     return map;
   }
-
 }

@@ -1,22 +1,23 @@
-import 'Roles.dart';
+import 'roles.dart';
 
 class User {
   User({
-      this.createAt, 
-      this.createBy, 
-      this.updateAt, 
-      this.updateBy, 
-      this.id, 
-      this.username, 
-      this.firstName, 
-      this.lastName, 
-      this.email, 
-      this.verifyEmail, 
-      this.phoneNumber, 
-      this.status, 
-      this.profile, 
-      this.changePassword, 
-      this.roles,});
+    this.createAt,
+    this.createBy,
+    this.updateAt,
+    this.updateBy,
+    this.id,
+    this.username,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.verifyEmail,
+    this.phoneNumber,
+    this.status,
+    this.profile,
+    this.changePassword,
+    this.roles,
+  });
 
   User.fromJson(dynamic json) {
     createAt = json['createAt'];
@@ -77,5 +78,4 @@ class User {
     }
     return map;
   }
-
 }

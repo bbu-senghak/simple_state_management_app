@@ -1,11 +1,12 @@
 class Roles {
   Roles({
-      this.createAt, 
-      this.createBy, 
-      this.updateAt, 
-      this.updateBy, 
-      this.id, 
-      this.name,});
+    this.createAt,
+    this.createBy,
+    this.updateAt,
+    this.updateBy,
+    this.id,
+    this.name,
+  });
 
   Roles.fromJson(dynamic json) {
     createAt = json['createAt'];
@@ -32,5 +33,4 @@ class Roles {
     map['name'] = name;
     return map;
   }
-
 }

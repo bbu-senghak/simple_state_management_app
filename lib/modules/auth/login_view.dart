@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:simple_state_management_app/modules/auth/login_controller.dart';
+import 'package:simple_state_management_app/modules/auth/register_view.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -24,7 +25,7 @@ class LoginView extends StatelessWidget {
               TextField(
                 controller: loginController.usernameController.value,
                 decoration: InputDecoration(
-                  hint: Text("Username or Email"),
+                  hintText: "Username or Email",
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
@@ -36,8 +37,9 @@ class LoginView extends StatelessWidget {
               SizedBox(height: 20),
               TextField(
                 controller: loginController.passwordController.value,
+                obscureText: true,
                 decoration: InputDecoration(
-                  hint: Text("Password"),
+                  hintText: "Password",
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
@@ -59,13 +61,28 @@ class LoginView extends StatelessWidget {
                     color: Colors.cyan,
                   ),
                   child: Center(
-                    child: Text(
-                      "Login",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: loginController.isLoading.value
+                        ? CircularProgressIndicator(color: Colors.white)
+                        : Text(
+                            "Login",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20),
+              GestureDetector(
+                onTap: () {
+                  Get.to(() => RegisterView());
+                },
+                child: Text(
+                  "Don't have an account? Register here",
+                  style: TextStyle(
+                    color: Colors.cyan,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),

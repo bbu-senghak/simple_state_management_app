@@ -1,21 +1,24 @@
-import 'Reactions.dart';
+import 'reactions.dart';
 
 class Posts {
   Posts({
-      this.id, 
-      this.title, 
-      this.body, 
-      this.tags, 
-      this.reactions, 
-      this.views, 
-      this.userId,});
+    this.id,
+    this.title,
+    this.body,
+    this.tags,
+    this.reactions,
+    this.views,
+    this.userId,
+  });
 
   Posts.fromJson(dynamic json) {
     id = json['id'];
     title = json['title'];
     body = json['body'];
     tags = json['tags'] != null ? json['tags'].cast<String>() : [];
-    reactions = json['reactions'] != null ? Reactions.fromJson(json['reactions']) : null;
+    reactions = json['reactions'] != null
+        ? Reactions.fromJson(json['reactions'])
+        : null;
     views = json['views'];
     userId = json['userId'];
   }
@@ -40,5 +43,4 @@ class Posts {
     map['userId'] = userId;
     return map;
   }
-
 }

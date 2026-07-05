@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:simple_state_management_app/data/local/user_data_local.dart';
 import 'package:simple_state_management_app/models/product.dart';
+import 'package:simple_state_management_app/modules/auth/login_view.dart';
 import 'package:simple_state_management_app/screens/post/post_screen.dart';
 import 'package:simple_state_management_app/screens/product/product_form_screen.dart';
 import 'package:simple_state_management_app/services/product_service.dart';
@@ -50,6 +53,13 @@ class _ProductScreenState extends State<ProductScreen> {
       appBar: AppBar(
         backgroundColor: Colors.cyan,
         title: Text("List Product", style: TextStyle(color: Colors.white)),
+        leading: IconButton(
+          onPressed: () {
+            UserDataLocal.logout();
+            Get.offAll(() => LoginView());
+          },
+          icon: Icon(Icons.logout, color: Colors.white),
+        ),
         actions: [
           IconButton(
             onPressed: () {
